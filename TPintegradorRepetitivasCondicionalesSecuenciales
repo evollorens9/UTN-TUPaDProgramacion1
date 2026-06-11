@@ -1,0 +1,397 @@
+
+nombre=input("Ingrese su nombre: ")
+while True:
+    if nombre.isalpha():
+        break
+    else:
+        print("Error el nombre no puede estar vacio y solo puede contener letras.")
+    nombre=input("Ingrese su nombre: ")
+
+
+Cantidad_de_productos=input("Ingrese la cantidad de productos: ")
+while True:
+    if Cantidad_de_productos.isdigit():
+        break
+    else:
+        print("Error la cantidad de productos no puede estar vacia y solo puede ingresar numeros.")
+    Cantidad_de_productos=input("Ingrese la cantidad de productos: ")
+
+Cantidaddeproductos=int(Cantidad_de_productos)
+
+total_sin_descuento = 0
+total_con_descuento = 0
+
+for i in range (1, Cantidaddeproductos + 1):
+    precio=input("Ingrese el precio del producto: ")
+
+while True:
+    if precio.isdigit():
+        break
+    else:
+        print("Error ingrese el precio del producto acuerdese que solo puede ingresar numeros.")
+
+preciototal=int(precio)
+
+
+Descuento=input("Quiere aplicar un cupon de descuento S/N: ").lower()
+while Descuento not in ['s', 'n']:
+    print("Error ingrese S o N")
+
+    Descuento=input("Quiere aplicar un cupon de descuento S/N: ").lower()
+
+if Descuento == "s":
+    preciofinal = preciototal * 0.90
+    print("Su descuento se a aplicado con exito")
+
+else: 
+    preciofinal = preciototal
+
+precio_descuento=preciototal
+
+promedio = preciototal / Cantidaddeproductos
+ahorro_total = total_sin_descuento - total_con_descuento
+
+print(F"Su precio total sin descuentos es {precio}")
+print(f"Precio total con descuentos {preciofinal}")
+print(f"Usted a ahorrado un total de {ahorro_total}")
+print(f"Promedio por producto: ${promedio:.2f}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Actividad2
+
+#credenciales fijas
+
+usuariocorrecto="alumno"
+clavecorrecta="python123"
+
+#inicio de sesion
+intentos = 0
+ingreso_exitoso = False
+
+while intentos < 3 and not ingreso_exitoso:
+    usuario=input("ingrese el usuario correcto: ")
+    
+    clave=input("ingrese la clave correcta: ")
+    
+    if usuario == usuariocorrecto and clavecorrecta == clave:
+        ingreso_exitoso = True
+        print("ingreso exitoso")
+        
+    else:
+        print("Error usuario o clave incorrecta.")
+        intentos += 1
+        if intentos < 3:
+            print("credenciales incorrectas le quedan pocos intentos...")
+
+if not ingreso_exitoso:
+    print("Ingreso incorrectamente las credenciales 3 veces... sus intentos han terminado")
+
+else:
+    opcion= ""
+    while opcion != "4":
+        print("---Menu Principal---")
+        print("1.ver estado de inscripcion")
+        print("2.cambiar clave")
+        print("3.mensaje motivacional")
+        print("4.salir")
+        
+        opcion=input("elige una de las cuatro opciones: ")
+    
+        if not opcion.isdigit() or not (1 <= int(opcion) <= 4):
+            print("Error, seleccione una de las cuatro opciones")
+            continue
+        
+        opcionnumero = int(opcion)
+    
+        if opcionnumero == 1:
+            print("Usted esta inscripto.")
+            
+        elif opcionnumero == 2:
+
+            nuevaclave=input("Escriba su nueva clave (minimo 6 caracteres): ")
+
+            if len(nuevaclave) < 6:
+                print("Error minimo 6 caracteres")
+            else:
+                confirmacion=input("Confirme su nueva clave: ")
+                if nuevaclave==confirmacion:
+                    clavecorrecta == nuevaclave
+                    print("Su clave a sido modificada correctamente.")
+                else:
+                    print("Error: Las claves no coinciden.")
+        
+        elif opcionnumero == 3:
+            print("El éxito no es el final ni el fracaso la fatalidad; es el coraje para continuar lo que realmente cuenta.")
+        
+        elif opcionnumero == 4:
+            print("cerrando sesion...")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#actividad 3
+# --- Variables de turno (vacío = "") ---
+lunes1  = ""
+lunes2  = ""
+lunes3  = ""
+lunes4  = ""
+martes1 = ""
+martes2 = ""
+martes3 = ""
+ 
+# ============================================================
+#  VALIDACIÓN DEL NOMBRE DEL OPERADOR
+# ============================================================
+print("╔══════════════════════════════════╗")
+print("║   SISTEMA DE TURNOS MÉDICOS      ║")
+print("╚══════════════════════════════════╝")
+ 
+operador = ""
+while True:
+    operador = input("Ingresá tu nombre (operador): ").strip()
+    if operador.replace(" ", "").isalpha() and len(operador) > 0:
+        break
+    print("  ✗ Solo se permiten letras. Intentá de nuevo.")
+ 
+print(f"\nBienvenido/a, {operador}!\n")
+ 
+# ============================================================
+#  MENÚ PRINCIPAL
+# ============================================================
+while True:
+    print("─" * 36)
+    print("  1. Reservar turno")
+    print("  2. Cancelar turno")
+    print("  3. Ver agenda del día")
+    print("  4. Ver resumen general")
+    print("  5. Cerrar sistema")
+    print("─" * 36)
+ 
+    opcion = ""
+    while True:
+        opcion = input("  Opción: ").strip()
+        if opcion.isdigit() and 1 <= int(opcion) <= 5:
+            break
+        print("  ✗ Ingresá un número del 1 al 5.")
+    opcion = int(opcion)
+ 
+    # --------------------------------------------------------
+    #  1. RESERVAR TURNO
+    # --------------------------------------------------------
+    if opcion == 1:
+        print("\n  -- RESERVAR TURNO --")
+        dia = ""
+        while True:
+            dia = input("  Día (1=Lunes, 2=Martes): ").strip()
+            if dia in ("1", "2"):
+                break
+            print("  ✗ Ingresá 1 o 2.")
+        dia = int(dia)
+        nombre_dia = "Lunes" if dia == 1 else "Martes"
+ 
+        # Verificar si hay espacio libre
+        if dia == 1:
+            hay_libre = lunes1 == "" or lunes2 == "" or lunes3 == "" or lunes4 == ""
+        else:
+            hay_libre = martes1 == "" or martes2 == "" or martes3 == ""
+ 
+        if not hay_libre:
+            print(f"  ✗ No hay turnos disponibles el {nombre_dia}.")
+        else:
+            nombre = ""
+            while True:
+                nombre = input("  Nombre del paciente: ").strip()
+                if nombre.replace(" ", "").isalpha() and len(nombre) > 0:
+                    break
+                print("  ✗ Solo se permiten letras.")
+ 
+            # Verificar duplicado en ese día
+            if dia == 1:
+                ya_existe = (lunes1.upper() == nombre.upper() or
+                             lunes2.upper() == nombre.upper() or
+                             lunes3.upper() == nombre.upper() or
+                             lunes4.upper() == nombre.upper())
+            else:
+                ya_existe = (martes1.upper() == nombre.upper() or
+                             martes2.upper() == nombre.upper() or
+                             martes3.upper() == nombre.upper())
+ 
+            if ya_existe:
+                print(f"  ✗ '{nombre}' ya tiene turno el {nombre_dia}.")
+            else:
+                # Guardar en el primer espacio libre
+                if dia == 1:
+                    if lunes1 == "":
+                        lunes1 = nombre
+                        turno_n = 1
+                    elif lunes2 == "":
+                        lunes2 = nombre
+                        turno_n = 2
+                    elif lunes3 == "":
+                        lunes3 = nombre
+                        turno_n = 3
+                    else:
+                        lunes4 = nombre
+                        turno_n = 4
+                else:
+                    if martes1 == "":
+                        martes1 = nombre
+                        turno_n = 1
+                    elif martes2 == "":
+                        martes2 = nombre
+                        turno_n = 2
+                    else:
+                        martes3 = nombre
+                        turno_n = 3
+                print(f"  ✓ Turno {turno_n} reservado para {nombre} el {nombre_dia}.")
+ 
+    # --------------------------------------------------------
+    #  2. CANCELAR TURNO
+    # --------------------------------------------------------
+    elif opcion == 2:
+        print("\n  -- CANCELAR TURNO --")
+        dia = ""
+        while True:
+            dia = input("  Día (1=Lunes, 2=Martes): ").strip()
+            if dia in ("1", "2"):
+                break
+            print("  ✗ Ingresá 1 o 2.")
+        dia = int(dia)
+        nombre_dia = "Lunes" if dia == 1 else "Martes"
+ 
+        nombre = ""
+        while True:
+            nombre = input("  Nombre del paciente a cancelar: ").strip()
+            if nombre.replace(" ", "").isalpha() and len(nombre) > 0:
+                break
+            print("  ✗ Solo se permiten letras.")
+ 
+        cancelado = False
+        if dia == 1:
+            if lunes1.upper() == nombre.upper():
+                lunes1 = ""
+                cancelado = True
+            elif lunes2.upper() == nombre.upper():
+                lunes2 = ""
+                cancelado = True
+            elif lunes3.upper() == nombre.upper():
+                lunes3 = ""
+                cancelado = True
+            elif lunes4.upper() == nombre.upper():
+                lunes4 = ""
+                cancelado = True
+        else:
+            if martes1.upper() == nombre.upper():
+                martes1 = ""
+                cancelado = True
+            elif martes2.upper() == nombre.upper():
+                martes2 = ""
+                cancelado = True
+            elif martes3.upper() == nombre.upper():
+                martes3 = ""
+                cancelado = True
+ 
+        if cancelado:
+            print(f"  ✓ Turno de {nombre} cancelado en {nombre_dia}.")
+        else:
+            print(f"  ✗ '{nombre}' no tiene turno el {nombre_dia}.")
+ 
+    # --------------------------------------------------------
+    #  3. VER AGENDA DEL DÍA
+    # --------------------------------------------------------
+    elif opcion == 3:
+        print("\n  -- AGENDA DEL DÍA --")
+        dia = ""
+        while True:
+            dia = input("  Día (1=Lunes, 2=Martes): ").strip()
+            if dia in ("1", "2"):
+                break
+            print("  ✗ Ingresá 1 o 2.")
+        dia = int(dia)
+        nombre_dia = "Lunes" if dia == 1 else "Martes"
+ 
+        print(f"\n  Agenda del {nombre_dia}:")
+        if dia == 1:
+            t1 = lunes1 if lunes1 != "" else "(libre)"
+            t2 = lunes2 if lunes2 != "" else "(libre)"
+            t3 = lunes3 if lunes3 != "" else "(libre)"
+            t4 = lunes4 if lunes4 != "" else "(libre)"
+            print(f"    Turno 1: {t1}")
+            print(f"    Turno 2: {t2}")
+            print(f"    Turno 3: {t3}")
+            print(f"    Turno 4: {t4}")
+        else:
+            t1 = martes1 if martes1 != "" else "(libre)"
+            t2 = martes2 if martes2 != "" else "(libre)"
+            t3 = martes3 if martes3 != "" else "(libre)"
+            print(f"    Turno 1: {t1}")
+            print(f"    Turno 2: {t2}")
+            print(f"    Turno 3: {t3}")
+ 
+    # --------------------------------------------------------
+    #  4. RESUMEN GENERAL
+    # --------------------------------------------------------
+    elif opcion == 4:
+        print("\n  -- RESUMEN GENERAL --")
+ 
+        oc_lunes = 0
+        if lunes1 != "": oc_lunes += 1
+        if lunes2 != "": oc_lunes += 1
+        if lunes3 != "": oc_lunes += 1
+        if lunes4 != "": oc_lunes += 1
+        dis_lunes = 4 - oc_lunes
+ 
+        oc_martes = 0
+        if martes1 != "": oc_martes += 1
+        if martes2 != "": oc_martes += 1
+        if martes3 != "": oc_martes += 1
+        dis_martes = 3 - oc_martes
+ 
+        print(f"  Lunes  → ocupados: {oc_lunes}  disponibles: {dis_lunes}")
+        print(f"  Martes → ocupados: {oc_martes}  disponibles: {dis_martes}")
+ 
+        if oc_lunes > oc_martes:
+            print(f"  📅 Día con más turnos: Lunes ({oc_lunes})")
+        elif oc_martes > oc_lunes:
+            print(f"  📅 Día con más turnos: Martes ({oc_martes})")
+        else:
+            print(f"  📅 Empate: ambos días con {oc_lunes} turno(s) ocupado(s).")
+ 
+    # --------------------------------------------------------
+    #  5. CERRAR SISTEMA
+    # --------------------------------------------------------
+    elif opcion == 5:
+        print(f"\n  Sistema cerrado. Hasta pronto, {operador}!")
+        break
+ 
+    print()
+ 
+
+
+
+
+
+                
+        
